@@ -1,0 +1,10 @@
+import express from "express";
+import {createMember,getAllMembers,getMemberById,searchMember,updateMemberStatus} from "../controllers/member.controller.js";
+import { authenticate,authorizeAdmin } from "../middlewares/user.middleware.js";
+const router=express.Router();
+router.get('/search', authenticate, searchMember);
+router.post('/',authenticate,createMember);
+router.get('/all',authenticate,authorizeAdmin,getAllMembers);
+router.get('/:id',authenticate,getMemberById);
+router.put('/:id',authenticate,authorizeAdmin,updateMemberStatus);
+export default router;
